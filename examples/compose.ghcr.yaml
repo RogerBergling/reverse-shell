@@ -1,0 +1,38 @@
+name: reverse-shell-workbench-ghcr
+
+# Portable GHCR example. This is the same deployment as the root compose.yaml,
+# with the published image and the loopback port kept explicit.
+#
+#   docker compose -f examples/compose.ghcr.yaml up -d
+#   open http://localhost:8008
+#
+# Pin a reviewed digest for production:
+#   docker compose -f examples/compose.ghcr.yaml pull
+#   docker inspect --format '{{index .RepoDigests 0}}' ghcr.io/rogerbergling/reverse-shell:latest
+
+services:
+  reverse-shell-workbench:
+    image: ghcr.io/rogerbergling/reverse-shell:latest
+    container_name: reverse-shell-workbench
+    mem_limit: 128m
+    mem_reservation: 32m
+    memswap_limit: 128m
+    ports:
+      - "${RSW_BIND:-127.0.0.1}:${RSW_PORT:-8008}:8080"
+    restart: unless-stopped
+    pull_policy: if_not_present
+    read_only: true
+    environment:
+      APP_THEME: ${APP_THEME:-dark}
+    tmpfs:
+      - /tmp:size=8m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:8080/', timeout=2).read()"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

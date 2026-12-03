@@ -1,0 +1,15 @@
+# The app contains deliberately fake example addresses and public payload
+# templates. Keep the default rules; this file only documents the allowlist.
+title = "Reverse Shell Workbench secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public documentation examples and generated test fixtures."
+paths = [
+  '''docs/.*''',
+  '''tests/.*''',
+  '''public/assets/js/data/payloads\.js''',
+  '''public/assets/js/data/learn\.js''',
+]
