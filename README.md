@@ -1,6 +1,6 @@
-> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
-
 # Reverse Shell Workbench
+
+> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
 
 **Project facts (2026-12-03):** version **1.0.0** · browser-only static SPA · zero runtime dependencies · MIT licensed.
 
@@ -12,6 +12,30 @@ Everything runs in the browser. There is no API, database, account, upload endpo
 choose target → choose payload → review requirements → copy / download
 choose relay → choose remote forward → review policy → copy both sides
 ```
+
+<img src="docs/reverse-shell.svg" alt="Reverse Shell Workbench icon" width="96" height="96">
+
+[![blog.bergling.net](https://img.shields.io/badge/blog-blog.bergling.net-21759b?logo=wordpress&logoColor=white)](https://blog.bergling.net)
+
+## Screenshots
+
+The interface follows the dark operations design used by [SSH Workbench](https://github.com/RogerBergling/ssh), [Learning Lab](https://github.com/RogerBergling/Learning) and [BIND Workbench](https://github.com/RogerBergling/bind-gui). It supports dark and light themes.
+
+| Generator | Payloads and listener |
+|---|---|
+| ![Generator home](docs/screenshots/home.png) | ![Payload list and generated listener](docs/screenshots/generator.png) |
+
+| SSH reverse studio | Connection map |
+|---|---|
+| ![SSH reverse tunnel builder](docs/screenshots/ssh.png) | ![Reverse SSH tunnel diagram](docs/screenshots/ssh-diagram.png) |
+
+| Learning track | About and credits |
+|---|---|
+| ![Learning guides](docs/screenshots/learn.png) | ![Sources and thank-you page](docs/screenshots/about.png) |
+
+Mobile layout: ![Mobile generator](docs/screenshots/mobile.png)
+
+Light theme: ![Light theme](docs/screenshots/light.png)
 
 ## The easy way
 
@@ -107,26 +131,6 @@ Eight practical guides:
 - Troubleshooting a shell that will not cooperate.
 - The quick reference.
 - Responsible use and the privacy model.
-
-## Screenshots
-
-The interface follows the dark operations design used by [SSH Workbench](https://github.com/RogerBergling/ssh), [Learning Lab](https://github.com/RogerBergling/Learning) and [BIND Workbench](https://github.com/RogerBergling/bind-gui). It supports dark and light themes.
-
-| Generator | Payloads and listener |
-|---|---|
-| ![Generator home](docs/screenshots/home.png) | ![Payload list and generated listener](docs/screenshots/generator.png) |
-
-| SSH reverse studio | Connection map |
-|---|---|
-| ![SSH reverse tunnel builder](docs/screenshots/ssh.png) | ![Reverse SSH tunnel diagram](docs/screenshots/ssh-diagram.png) |
-
-| Learning track | About and credits |
-|---|---|
-| ![Learning guides](docs/screenshots/learn.png) | ![Sources and thank-you page](docs/screenshots/about.png) |
-
-Mobile layout: ![Mobile generator](docs/screenshots/mobile.png)
-
-Light theme: ![Light theme](docs/screenshots/light.png)
 
 ## Privacy and security model
 
